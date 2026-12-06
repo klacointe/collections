@@ -60,6 +60,9 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2
 li.ws label{grid-template-columns:44px 11.5em minmax(0,1fr) minmax(0,14em) 5.6em}
 .sl{color:var(--mut);font-size:14px;margin-left:8px}
 .tag{font-style:normal;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;margin-left:6px}
+.buy{font-size:14px;font-weight:600;color:light-dark(#b3311a,#ff8566);white-space:nowrap;margin-left:8px;text-underline-offset:3px}
+.buy:hover{text-decoration-thickness:2px}
+.buy:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
 .empty{padding:48px 0;color:var(--mut)}
 footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:32px;color:var(--mut);font-size:14px}
 footer a{color:inherit}
@@ -102,9 +105,12 @@ const n0=v=>{const m=String(v??'').replace(/\u2212/g,'-').replace(/\s/g,'').matc
 const byDate=(a,b)=>dateKey(a).localeCompare(dateKey(b))||si(a)-si(b)||n0(a.num)-n0(b.num);
 const byLevel=(a,b)=>(a.levelKey??Infinity)-(b.levelKey??Infinity)||si(a)-si(b)||n0(a.num)-n0(b.num);
 const match=a=>{if(filter==='missing'&&has(a))return false;if(filter==='owned'&&!has(a))return false;if(q&&!norm([a.title,a.artist,a.num,SER[a.series].name,a.date].join(' ')).includes(q))return false;return true};
+const amazon=a=>{const ser=(a.series==='dam'||a.series==='dap')?'Donjon Antipodes':SER[a.series].name;
+ return 'https://www.amazon.fr/s?k='+encodeURIComponent([ser,a.title].filter(Boolean).join(' ').replace(/\s+/g,' '))+'&i=stripbooks'};
 const row=(a,withSer)=>{const on=has(a);const tag=(!on&&a.announced)?'<em class="tag">à paraître</em>':'';
+ const buy=on?'':` <a class="buy" href="${esc(amazon(a))}" target="_blank" rel="noopener noreferrer">${a.announced?'Précommander sur Amazon':'Acheter sur Amazon'}</a>`;
  const lvl=(sort==='level'||a.series==='dm')&&a.level?' · <span style="white-space:nowrap">niveau '+esc(a.level).replace(/(\d) (?=\d)/g,'$1&nbsp;')+'</span>':'';
- return `<li id="a-${esc(a.id)}"${withSer?' class="ws"':''} style="--c:${SER[a.series].c}"><label><input type="checkbox" data-id="${esc(a.id)}"${on?' checked':''} disabled aria-label="${esc(a.title)}"><span class="num">${withSer?esc(SER[a.series].pre)+' ':''}${esc(a.num)}</span><span class="ti">${esc(a.title)}${tag}</span><span class="ar">${esc(a.artist||'Dessinateur à venir')}${lvl}</span><span class="yr">${esc(sort==='date'?dateLabel(a):String(a.date).slice(0,4))}</span></label></li>`};
+ return `<li id="a-${esc(a.id)}"${withSer?' class="ws"':''} style="--c:${SER[a.series].c}"><label><input type="checkbox" data-id="${esc(a.id)}"${on?' checked':''} disabled aria-label="${esc(a.title)}"><span class="num">${withSer?esc(SER[a.series].pre)+' ':''}${esc(a.num)}</span><span class="ti">${esc(a.title)}${tag}${buy}</span><span class="ar">${esc(a.artist||'Dessinateur à venir')}${lvl}</span><span class="yr">${esc(sort==='date'?dateLabel(a):String(a.date).slice(0,4))}</span></label></li>`};
 const renderHead=()=>{const n=PUB.filter(has).length;
  $('cnt').textContent=n;$('of').textContent=`/ ${PUB.length} albums parus`+(PUB.length&&n===PUB.length?', collection complète':'');
  $('pbar').style.width=(PUB.length?n/PUB.length*100:0).toFixed(1)+'%';

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ma collection Donjon</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+/* VOICE everyday collector's tracker, warm and tidy
+   IDEA the shelf of Delcourt spines, plus the checklist printed at the back of an album
+   PICTURE a shelf per series: owned spines in full colour, missing ones hollow
+   COLOUR night-violet band, white ground, each series in its spine colour, Delcourt red for progress
+   TYPE Grenze 700 display + Inter text
+   LAYOUT laptop: title and count left, shelf right in the band, list below. phone: title, count, shelf, filters, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15111d);--ink:light-dark(#1b1426,#ece6f5);--mut:light-dark(#655d72,#a8a0b8);--line:light-dark(#e8e3ef,#2d2639);--soft:light-dark(#f5f2f9,#1d1828);--band:light-dark(#24163f,#2b1b4e);--acc:#e0482a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#f4eefc;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(24px,4vw,44px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
+h1{font:700 clamp(36px,5vw,52px)/1.05 Grenze,Georgia,serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;color:#cbbfe2;font-size:15px}
+.big{margin-top:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font:700 clamp(60px,9vw,92px)/.9 Grenze,Georgia,serif;color:#fff}
+.big span{color:#cbbfe2;font-size:17px}
+.bar{height:10px;background:#ffffff24;border-radius:5px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:5px;transition:width .4s}
+.status{min-height:1.5em;margin:12px 0 0;font-size:14px;color:#ddd2f2}
+.shelf{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:end}
+.rl{font-size:13px;color:#cbbfe2;line-height:1.25;font-variant-numeric:tabular-nums}
+.rl b{display:block;color:#fff;font-weight:600;font-size:14px}
+.sps{display:flex;align-items:flex-end;gap:2px;height:40px;border-bottom:3px solid #ffffff40}
+.sp{flex:1 1 0;max-width:20px;height:100%;border:0;padding:0;border-radius:2px 2px 0 0;background:var(--c);box-shadow:inset 2px 0 0 #ffffff3a;cursor:pointer}
+.sp:nth-child(3n+2){height:88%}
+.sp:nth-child(5n+4){height:94%}
+.sp.off{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,#fff)}
+.sp:hover{filter:brightness(1.2)}
+.sp:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true],.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.srch:focus-visible,.btn:focus-visible,.tok:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.srch,.tok{flex:1 1 220px;font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+main{padding-top:4px;padding-bottom:40px}
+.ser{margin-top:34px}
+.ser h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 30px/1.1 Grenze,Georgia,serif;margin:0 0 2px}
+.sw{width:12px;height:28px;border-radius:2px;background:var(--c);flex:none}
+.ser h2 .n{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:auto;font-variant-numeric:tabular-nums}
+.note{margin:0 0 10px 22px;color:var(--mut);font-size:14px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li label{display:grid;grid-template-columns:44px 5.5em minmax(0,1fr) minmax(0,15em) 3.2em;grid-template-areas:"c n t a y";gap:2px 12px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line);min-height:52px}
+.edit li label{cursor:pointer}
+.edit li label:hover{background:var(--soft)}
+li.flash label{animation:fl 1.6s}
+@keyframes fl{0%,40%{background:color-mix(in srgb,var(--c) 22%,transparent)}}
+@media(prefers-reduced-motion:reduce){li.flash label{animation:none}.bar i{transition:none}}
+input[type=checkbox]{grid-area:c;appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0 9px;border:2px solid var(--c);border-radius:5px;background:var(--bg)}
+input[type=checkbox]:checked{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/19px no-repeat}
+input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=checkbox]:enabled{cursor:pointer}
+.num{grid-area:n;font-weight:600;color:color-mix(in srgb,var(--c) 78%,var(--ink));font-variant-numeric:tabular-nums;white-space:nowrap}
+.ti{grid-area:t;font-weight:500}
+.ar{grid-area:a;color:var(--mut);font-size:15px}
+.yr{grid-area:y;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+li.ws label{grid-template-columns:44px 11.5em minmax(0,1fr) minmax(0,14em) 5.6em}
+.sl{color:var(--mut);font-size:14px;margin-left:8px}
+.tag{font-style:normal;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;margin-left:6px}
+.empty{padding:48px 0;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:32px;color:var(--mut);font-size:14px}
+footer a{color:inherit}
+.panel{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);display:grid;gap:10px;max-width:720px}
+.panel p{margin:0}
+.panel .acts{display:flex;flex-wrap:wrap;gap:8px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tools{position:static}.sl{margin-left:0}.row{grid-template-columns:minmax(0,1fr);gap:4px}.rl b{display:inline;margin-right:6px}li label,li.ws label{grid-template-columns:44px auto minmax(0,1fr) auto;grid-template-areas:"c n t t" "c . a y";padding:8px 0}li.ws label{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"c n n" "c t t" "c a y"}.ar{font-size:14px}.yr{font-size:14px}.ser h2{font-size:26px}}
+</style></head><body>
+<header class="top band"><div class="wrap hgrid"><div><h1>Ma collection Donjon</h1><p class="sub">Joann Sfar et Lewis Trondheim, chez Delcourt.</p><div class="big"><b id="cnt">…</b><span id="of"></span></div><div class="bar"><i id="pbar"></i></div><p class="status" id="status" role="status">Chargement de la liste…</p></div><div class="shelf" id="shelf" aria-label="Étagère par série"></div></div></header>
+<nav class="tools band" aria-label="Filtres et tri"><div class="wrap"><button class="chip" data-f="all" id="f-all">Tous</button><button class="chip" data-f="missing" id="f-missing">Manquants</button><button class="chip" data-f="owned" id="f-owned">Possédés</button><span class="sl">Trier</span><button class="chip" data-s="series" id="s-series">Par série</button><button class="chip" data-s="date" id="s-date">Par parution</button><button class="chip" data-s="level" id="s-level">Par niveau</button><input class="srch" id="search" type="search" placeholder="Chercher un album" aria-label="Chercher un album"></div></nav>
+<main class="band"><div class="wrap" id="list"></div></main>
+<footer class="band"><div class="wrap">Liste des albums établie d’après <a href="https://fr.wikipedia.org/wiki/Liste_des_albums_de_Donjon">Wikipédia, Liste des albums de Donjon</a>. Les albums à paraître sont des annonces et peuvent changer. Clique sur un dos de l’étagère pour aller à l’album. <button class="linkbtn" id="editToggle" type="button">Modifier</button>
+<div class="panel" id="panel" hidden>
+<div id="panelOff"><p>Pour cocher des albums, colle un jeton GitHub à accès fin, limité au dépôt <b>collections</b> avec la permission <b>Contents : lecture et écriture</b>. Il reste dans ce navigateur.</p>
+<form class="acts" id="tokForm"><input class="tok" id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Jeton GitHub"><button class="btn main" type="submit">Activer</button></form></div>
+<div id="panelOn" hidden><p>Mode édition actif : chaque case cochée est enregistrée dans le dépôt GitHub.</p>
+<div class="acts"><a class="btn" id="refreshLink" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Rafraîchir la liste des albums</a><button class="btn" id="logout" type="button">Quitter le mode édition</button></div></div>
+</div></div></footer>
+<script>
+{
+const REPO='klacointe/collections';
+const OWNED_PATH='donjon/owned.json';
+const TOKEN_KEY='collections-gh-token';
+const SER={
+ dam:{name:'Donjon Antipodes −',short:'Antipodes −',pre:'Antipodes',c:'#8a63d2',note:'Les origines lointaines, niveaux −10 000 et suivants.'},
+ dpm:{name:'Donjon Potron-Minet',short:'Potron-Minet',pre:'Potron-Minet',c:'#2f8a5f',note:'Avant le Donjon : la jeunesse d’Hyacinthe.'},
+ dz:{name:'Donjon Zénith',short:'Zénith',pre:'Zénith',c:'#16848a',note:'L’âge d’or : Herbert et Marvin.'},
+ dp:{name:'Donjon Parade',short:'Parade',pre:'Parade',c:'#e0482a',note:'Niveau 1,5 : aventures entre deux tomes de Zénith.'},
+ dm:{name:'Donjon Monsters',short:'Monsters',pre:'Monsters',c:'#c0901a',note:'Les personnages secondaires, à tous les niveaux.'},
+ dc:{name:'Donjon Crépuscule',short:'Crépuscule',pre:'Crépuscule',c:'#d4741f',note:'Le monde après la chute, niveaux 101 et suivants.'},
+ dap:{name:'Donjon Antipodes +',short:'Antipodes +',pre:'Antipodes',c:'#4f7fd9',note:'Le futur lointain, niveaux +10 000 et suivants.'},
+ db:{name:'Donjon Bonus',short:'Bonus',pre:'Bonus',c:'#8d8a99',note:'Jeux de rôle et coulisses de la série.'}
+};
+const ORDER=['dam','dpm','dz','dp','dm','dc','dap','db'];
+const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let PUB=[],FUT=[],owned=new Set(),synced=new Set(),sha=null,token=store.get(TOKEN_KEY);
+let filter=store.get('donjon-filter')||'all',sort=store.get('donjon-sort')||'series',q='',timer=null,saving=false,again=false;
+if(!['all','missing','owned'].includes(filter))filter='all';
+if(!['series','date','level'].includes(sort))sort='series';
+const editing=()=>!!token&&sha!==null;
+const setStatus=m=>{$('status').textContent=m};
+const has=a=>owned.has(a.id);
+const known=a=>!!SER[a.series];
+const dateKey=a=>/^\d{4}-\d{2}$/.test(a.date)?a.date:String(a.date).slice(0,4)+'-13';
+const dateLabel=a=>{const m=/^(\d{4})-(\d{2})$/.exec(a.date);return m?MO[+m[2]-1]+' '+m[1]:String(a.date)};
+const si=a=>ORDER.indexOf(a.series);
+const n0=v=>{const m=String(v??'').replace(/\u2212/g,'-').replace(/\s/g,'').match(/^[+-]?\d+/);return m?+m[0]:0};
+const byDate=(a,b)=>dateKey(a).localeCompare(dateKey(b))||si(a)-si(b)||n0(a.num)-n0(b.num);
+const byLevel=(a,b)=>(a.levelKey??Infinity)-(b.levelKey??Infinity)||si(a)-si(b)||n0(a.num)-n0(b.num);
+const match=a=>{if(filter==='missing'&&has(a))return false;if(filter==='owned'&&!has(a))return false;if(q&&!norm([a.title,a.artist,a.num,SER[a.series].name,a.date].join(' ')).includes(q))return false;return true};
+const row=(a,withSer)=>{const on=has(a);const tag=(!on&&a.announced)?'<em class="tag">à paraître</em>':'';
+ const lvl=(sort==='level'||a.series==='dm')&&a.level?' · <span style="white-space:nowrap">niveau '+esc(a.level).replace(/(\d) (?=\d)/g,'$1&nbsp;')+'</span>':'';
+ return `<li id="a-${esc(a.id)}"${withSer?' class="ws"':''} style="--c:${SER[a.series].c}"><label><input type="checkbox" data-id="${esc(a.id)}"${on?' checked':''}${editing()?'':' disabled'} aria-label="${esc(a.title)}"><span class="num">${withSer?esc(SER[a.series].pre)+' ':''}${esc(a.num)}</span><span class="ti">${esc(a.title)}${tag}</span><span class="ar">${esc(a.artist||'Dessinateur à venir')}${lvl}</span><span class="yr">${esc(sort==='date'?dateLabel(a):String(a.date).slice(0,4))}</span></label></li>`};
+const renderHead=()=>{const n=PUB.filter(has).length;
+ $('cnt').textContent=n;$('of').textContent=`/ ${PUB.length} albums parus`+(PUB.length&&n===PUB.length?', collection complète':'');
+ $('pbar').style.width=(PUB.length?n/PUB.length*100:0).toFixed(1)+'%';
+ $('shelf').innerHTML=ORDER.map(s=>{const list=PUB.filter(a=>a.series===s);if(!list.length)return '';const k=list.filter(has).length;
+  return `<div class="row"><div class="rl"><b>${esc(SER[s].short)}</b>${k} / ${list.length}</div><div class="sps">${list.map(a=>`<button class="sp${has(a)?'':' off'}" style="--c:${SER[s].c}" data-go="${esc(a.id)}" title="${esc(SER[s].short+' '+a.num+' · '+a.title+(has(a)?'':' (manquant)'))}" aria-label="${esc(a.title)}"></button>`).join('')}</div></div>`}).join('');
+ $('f-all').textContent=`Tous (${PUB.length})`;$('f-missing').textContent=`Manquants (${PUB.length-n})`;$('f-owned').textContent=`Possédés (${n})`;
+ for(const f of ['all','missing','owned'])$('f-'+f).setAttribute('aria-pressed',String(filter===f));
+ for(const k of ['series','date','level'])$('s-'+k).setAttribute('aria-pressed',String(sort===k));};
+const renderList=()=>{const flat=sort!=='series';const cmp=sort==='date'?byDate:byLevel;let h='';
+ if(flat){const vis=PUB.filter(match).sort(cmp);if(vis.length)h=`<section class="ser" style="--c:#8d8a99"><h2>${sort==='date'?'Par ordre de parution':'Par niveau'}<span class="n">${PUB.filter(has).length} / ${PUB.length}</span></h2><p class="note">${sort==='date'?'Du premier album paru au plus récent.':'Dans l’ordre de l’histoire du Donjon, des Antipodes − aux Antipodes +. Les Bonus, sans niveau, sont à la fin.'}</p><ul>${vis.map(a=>row(a,true)).join('')}</ul></section>`}
+ else h=ORDER.map(s=>{const all=PUB.filter(a=>a.series===s);const vis=all.filter(match);if(!vis.length)return '';
+  return `<section class="ser" style="--c:${SER[s].c}"><h2><span class="sw"></span>${esc(SER[s].name)}<span class="n">${all.filter(has).length} / ${all.length}</span></h2><p class="note">${esc(SER[s].note)}</p><ul>${vis.map(a=>row(a,false)).join('')}</ul></section>`}).join('');
+ const fv=FUT.filter(match);if(flat)fv.sort(cmp);
+ if(fv.length)h+=`<section class="ser" style="--c:#8d8a99"><h2><span class="sw"></span>À paraître<span class="n">${FUT.length} annoncés</span></h2><p class="note">Hors du compte des albums parus.</p><ul>${fv.map(a=>row(a,true)).join('')}</ul></section>`;
+ $('list').innerHTML=h||'<p class="empty">Aucun album ne correspond.</p>'};
+const renderAll=()=>{document.body.classList.toggle('edit',editing());renderHead();renderList()};
+const b64=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const api=async(path,opts={})=>{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{...opts,cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()};
+const loadRemote=async()=>{const j=await api(OWNED_PATH+'?ref=main');sha=j.sha;const data=JSON.parse(unb64(j.content));return new Set(Array.isArray(data.owned)?data.owned.map(String):[])};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const title=id=>{const a=PUB.concat(FUT).find(x=>x.id===id);return a?(SER[a.series].short+' '+a.num+' '+a.title).replace(/\s+/g,' '):id};
+const save=async()=>{timer=null;if(saving){again=true;return}saving=true;setStatus('Enregistrement dans GitHub…');
+ try{
+  for(let attempt=0;attempt<2;attempt++){
+   const add=[...owned].filter(i=>!synced.has(i)),del=[...synced].filter(i=>!owned.has(i));
+   if(!add.length&&!del.length){setStatus('Rien à enregistrer.');break}
+   const body=JSON.stringify({owned:[...owned].sort(),updated:today()},null,1)+'\n';
+   const msg='chore: update Donjon collection\n\n'+add.map(i=>'+ '+title(i)).concat(del.map(i=>'- '+title(i))).join('\n');
+   try{const r=await api(OWNED_PATH,{method:'PUT',body:JSON.stringify({message:msg,content:b64(body),sha,branch:'main'})});
+    sha=r.content.sha;synced=new Set(owned);setStatus('Enregistré. La page publique sera à jour dans une à deux minutes.');break}
+   catch(e){if((e.status===409||e.status===422)&&attempt===0){const server=await loadRemote();synced=new Set(server);owned=new Set(server);for(const i of add)owned.add(i);for(const i of del)owned.delete(i);continue}throw e}
+  }
+ }catch(e){setStatus(e.status===401||e.status===403||e.status===404?'GitHub refuse l’enregistrement : vérifie le jeton (dépôt collections, Contents en écriture).':'Échec de l’enregistrement ('+e.message+'). Réessaie dans un instant.')}
+ finally{saving=false;renderAll();if(again){again=false;save()}}};
+const startEdit=async()=>{setStatus('Connexion à GitHub…');
+ try{owned=await loadRemote();synced=new Set(owned);setStatus('Mode édition : coche un album pour l’enregistrer.')}
+ catch(e){sha=null;setStatus(e.status===401||e.status===403||e.status===404?'Jeton refusé par GitHub. Vérifie qu’il donne accès au dépôt collections.':'Impossible de joindre GitHub ('+e.message+').')}
+ panel();renderAll()};
+const panel=()=>{$('panelOff').hidden=editing();$('panelOn').hidden=!editing();$('refreshLink').href='https://github.com/'+REPO+'/actions/workflows/refresh.yml'};
+$('editToggle').addEventListener('click',()=>{$('panel').hidden=!$('panel').hidden;panel();if(!$('panel').hidden&&!editing())$('tok').focus()});
+$('tokForm').addEventListener('submit',e=>{e.preventDefault();const v=$('tok').value.trim();if(!v)return;token=v;store.set(TOKEN_KEY,v);$('tok').value='';startEdit()});
+$('logout').addEventListener('click',()=>{token=null;sha=null;store.set(TOKEN_KEY,null);panel();setStatus('Mode édition désactivé.');renderAll()});
+$('list').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;
+ if(!editing()){c.checked=!c.checked;return}
+ const id=c.dataset.id;if(c.checked)owned.add(id);else owned.delete(id);
+ setStatus('Modifications en attente…');renderAll();
+ const back=document.querySelector('input[data-id="'+id.replace(/["\\]/g,'')+'"]');if(back)back.focus({preventScroll:true});
+ clearTimeout(timer);timer=setTimeout(save,2000)});
+document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('[data-f],[data-s]');if(!b)return;if(b.dataset.f)filter=b.dataset.f;else sort=b.dataset.s;store.set('donjon-filter',filter);store.set('donjon-sort',sort);renderAll()});
+$('search').addEventListener('input',e=>{q=norm(e.target.value.trim());renderList()});
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
+ let li=document.getElementById('a-'+b.dataset.go);
+ if(!li){filter='all';q='';$('search').value='';renderAll();li=document.getElementById('a-'+b.dataset.go)}
+ if(li){li.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')}});
+addEventListener('beforeunload',e=>{if(timer||saving){e.preventDefault();e.returnValue=''}});
+(async()=>{
+ try{const [cat,own]=await Promise.all([fetch('albums.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('albums.json '+r.status);return r.json()}),fetch('owned.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{owned:[]})]);
+  const all=(cat.albums||[]).filter(known);
+  PUB=all.filter(a=>!a.announced);FUT=all.filter(a=>a.announced);
+  owned=new Set((own.owned||[]).map(String));setStatus('');renderAll();
+ }catch(e){setStatus('Impossible de charger la liste ('+e.message+').');return}
+ if(token){$('panel').hidden=false;await startEdit()}else panel();
+})();
+}
+</script>
+</body></html>

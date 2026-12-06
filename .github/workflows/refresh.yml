@@ -1,0 +1,51 @@
+name: Refresh Donjon album list
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-donjon
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the Wikipedia list
+        run: python3 scripts/refresh.py --summary "$RUNNER_TEMP/summary.md"
+
+      - name: Open or update a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- donjon/albums.json; then
+            echo "No change in the album list."
+            exit 0
+          fi
+          branch=chore/refresh-donjon-albums
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add donjon/albums.json
+          { echo "chore: refresh Donjon album list"; echo; cat "$RUNNER_TEMP/summary.md"; } > "$RUNNER_TEMP/message.txt"
+          git commit -F "$RUNNER_TEMP/message.txt"
+          git push --force origin "$branch"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --draft --base main --head "$branch" \
+              --title "chore: refresh Donjon album list" \
+              --body-file "$RUNNER_TEMP/summary.md"
+          fi

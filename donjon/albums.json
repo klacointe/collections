@@ -10,7 +10,8 @@
    "date": "1999-11",
    "level": "−99",
    "levelKey": -99.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dpm-98",
@@ -21,7 +22,8 @@
    "date": "2001-04",
    "level": "−98",
    "levelKey": -98.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dpm-97",
@@ -32,7 +34,8 @@
    "date": "2003-05",
    "level": "−97",
    "levelKey": -97.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dpm-84",
@@ -43,7 +46,8 @@
    "date": "2006-05",
    "level": "−84",
    "levelKey": -84.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dpm-83",
@@ -54,7 +58,8 @@
    "date": "2008-09",
    "level": "−83",
    "levelKey": -83.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dpm-82",
@@ -65,7 +70,8 @@
    "date": "2022-03",
    "level": "−82",
    "levelKey": -82.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dpm-81",
@@ -76,7 +82,8 @@
    "date": "2026",
    "level": "−81",
    "levelKey": -81.0,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dz1",
@@ -87,7 +94,8 @@
    "date": "1998-03",
    "level": "1",
    "levelKey": 1.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz2",
@@ -98,7 +106,8 @@
    "date": "1998-10",
    "level": "2",
    "levelKey": 2.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz3",
@@ -109,7 +118,8 @@
    "date": "2000-02",
    "level": "3",
    "levelKey": 3.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz4",
@@ -120,7 +130,8 @@
    "date": "2002-02",
    "level": "4",
    "levelKey": 4.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz5",
@@ -131,7 +142,8 @@
    "date": "2006-06",
    "level": "5",
    "levelKey": 5.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz6",
@@ -142,7 +154,8 @@
    "date": "2007-11",
    "level": "6",
    "levelKey": 6.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz7",
@@ -153,7 +166,8 @@
    "date": "2020-01",
    "level": "7",
    "levelKey": 7.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz8",
@@ -164,7 +178,8 @@
    "date": "2020-11",
    "level": "8",
    "levelKey": 8.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz9",
@@ -175,7 +190,8 @@
    "date": "2022-11",
    "level": "9",
    "levelKey": 9.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz10",
@@ -186,7 +202,8 @@
    "date": "2023-04",
    "level": "10",
    "levelKey": 10.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dz11",
@@ -197,7 +214,8 @@
    "date": "2026-01",
    "level": "11",
    "levelKey": 11.0,
-   "announced": false
+   "announced": false,
+   "acquis": false
   },
   {
    "id": "dz12",
@@ -208,7 +226,8 @@
    "date": "2027-01",
    "level": "12",
    "levelKey": 12.0,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dz-faux-depart",
@@ -219,7 +238,8 @@
    "date": "2028",
    "level": null,
    "levelKey": null,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dc101",
@@ -230,7 +250,8 @@
    "date": "1999-04",
    "level": "101",
    "levelKey": 101.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc102",
@@ -241,7 +262,8 @@
    "date": "2001-03",
    "level": "102",
    "levelKey": 102.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc103",
@@ -252,7 +274,8 @@
    "date": "2002-08",
    "level": "103",
    "levelKey": 103.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc104",
@@ -263,7 +286,8 @@
    "date": "2005-06",
    "level": "104",
    "levelKey": 104.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc105",
@@ -274,7 +298,8 @@
    "date": "2006-10",
    "level": "105",
    "levelKey": 105.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc106",
@@ -285,7 +310,8 @@
    "date": "2009-06",
    "level": "106",
    "levelKey": 106.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc110",
@@ -296,7 +322,8 @@
    "date": "2014-03",
    "level": "110 à 111",
    "levelKey": 110.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc111",
@@ -307,7 +334,8 @@
    "date": "2014-03",
    "level": "110 à 111",
    "levelKey": 110.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc112",
@@ -318,7 +346,8 @@
    "date": "2021-06",
    "level": "112",
    "levelKey": 112.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc113",
@@ -329,7 +358,8 @@
    "date": "2024-09",
    "level": "113",
    "levelKey": 113.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dc114",
@@ -340,7 +370,8 @@
    "date": "2027-04",
    "level": "114",
    "levelKey": 114.0,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dc-ceux-que-nous-oublions",
@@ -351,7 +382,8 @@
    "date": "2028",
    "level": null,
    "levelKey": null,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dp1",
@@ -362,7 +394,8 @@
    "date": "2000-09",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp2",
@@ -373,7 +406,8 @@
    "date": "2001-09",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp3",
@@ -384,7 +418,8 @@
    "date": "2002-04",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp4",
@@ -395,7 +430,8 @@
    "date": "2004-11",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp5",
@@ -406,7 +442,8 @@
    "date": "2007-06",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp6",
@@ -417,7 +454,8 @@
    "date": "2021-01",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp7",
@@ -428,7 +466,8 @@
    "date": "2025-01",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp8",
@@ -439,7 +478,8 @@
    "date": "2025-01",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp9",
@@ -450,7 +490,8 @@
    "date": "2025-04",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp10",
@@ -461,7 +502,8 @@
    "date": "2025-04",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp11",
@@ -472,7 +514,8 @@
    "date": "2025-06",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp12",
@@ -483,7 +526,8 @@
    "date": "2025-06",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dp13",
@@ -494,7 +538,8 @@
    "date": "2028",
    "level": "1,5",
    "levelKey": 1.5,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dm1",
@@ -505,7 +550,8 @@
    "date": "2001-05",
    "level": "−4",
    "levelKey": -4.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm2",
@@ -516,7 +562,8 @@
    "date": "2001-10",
    "level": "3,5",
    "levelKey": 3.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm3",
@@ -527,7 +574,8 @@
    "date": "2002-11",
    "level": "103",
    "levelKey": 103.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm4",
@@ -538,7 +586,8 @@
    "date": "2003-05",
    "level": "103",
    "levelKey": 103.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm5",
@@ -549,7 +598,8 @@
    "date": "2003-02",
    "level": "−97",
    "levelKey": -97.5,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm6",
@@ -560,7 +610,8 @@
    "date": "2003-04",
    "level": "40",
    "levelKey": 40.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm7",
@@ -571,7 +622,8 @@
    "date": "2003-09",
    "level": "−90",
    "levelKey": -90.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm8",
@@ -582,7 +634,8 @@
    "date": "2004-01",
    "level": "−85",
    "levelKey": -85.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm9",
@@ -593,7 +646,8 @@
    "date": "2004-08",
    "level": "75",
    "levelKey": 75.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm10",
@@ -604,7 +658,8 @@
    "date": "2006-01",
    "level": "95",
    "levelKey": 95.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm11",
@@ -615,7 +670,8 @@
    "date": "2007-09",
    "level": "−400",
    "levelKey": -400.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm12",
@@ -626,7 +682,8 @@
    "date": "2008-01",
    "level": "6",
    "levelKey": 6.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm13",
@@ -637,7 +694,8 @@
    "date": "2020-11",
    "level": "79",
    "levelKey": 79.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm14",
@@ -648,7 +706,8 @@
    "date": "2021-10",
    "level": "7",
    "levelKey": 7.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm15",
@@ -659,7 +718,8 @@
    "date": "2022-05",
    "level": "−24",
    "levelKey": -24.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm16",
@@ -670,7 +730,8 @@
    "date": "2022-10",
    "level": "−79 à 9",
    "levelKey": -79.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm17",
@@ -681,7 +742,8 @@
    "date": "2023-04",
    "level": "114",
    "levelKey": 114.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm18",
@@ -692,7 +754,8 @@
    "date": "2024-03",
    "level": "115",
    "levelKey": 115.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dm19",
@@ -703,7 +766,8 @@
    "date": "2026-09",
    "level": "45",
    "levelKey": 45.0,
-   "announced": false
+   "announced": false,
+   "acquis": false
   },
   {
    "id": "dm20",
@@ -714,7 +778,8 @@
    "date": "2028",
    "level": null,
    "levelKey": null,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "dam-10000",
@@ -725,7 +790,8 @@
    "date": "2020-01",
    "level": "−10 000",
    "levelKey": -10000.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dam-9999",
@@ -736,7 +802,8 @@
    "date": "2021-03",
    "level": "−9 999",
    "levelKey": -9999.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dam-9998",
@@ -747,7 +814,8 @@
    "date": "2026-11",
    "level": "−9 998",
    "levelKey": -9998.0,
-   "announced": false
+   "announced": false,
+   "acquis": false
   },
   {
    "id": "dap10000",
@@ -758,7 +826,8 @@
    "date": "2020-09",
    "level": "+10 000",
    "levelKey": 10000.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dap10001",
@@ -769,7 +838,8 @@
    "date": "2022-01",
    "level": "+10 001",
    "levelKey": 10001.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dap10002",
@@ -780,7 +850,8 @@
    "date": "2023-10",
    "level": "+10 002",
    "levelKey": 10002.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dap10003",
@@ -791,7 +862,8 @@
    "date": "2024-10",
    "level": "+10 003",
    "levelKey": 10003.0,
-   "announced": false
+   "announced": false,
+   "acquis": true
   },
   {
    "id": "dap10004",
@@ -802,7 +874,8 @@
    "date": "2026-04",
    "level": "+10 004",
    "levelKey": 10004.0,
-   "announced": false
+   "announced": false,
+   "acquis": false
   },
   {
    "id": "dap-celui-qu-on-acclame",
@@ -813,7 +886,8 @@
    "date": "2027",
    "level": null,
    "levelKey": null,
-   "announced": true
+   "announced": true,
+   "acquis": false
   },
   {
    "id": "db1",
@@ -825,7 +899,8 @@
    "level": null,
    "levelKey": null,
    "announced": false,
-   "note": "Jeu de rôle, textes d’Arnaud Moragues"
+   "note": "Jeu de rôle, textes d’Arnaud Moragues",
+   "acquis": false
   },
   {
    "id": "db2",
@@ -837,7 +912,8 @@
    "level": null,
    "levelKey": null,
    "announced": false,
-   "note": "Coulisses de la création de Donjon pour les 25 ans de la série"
+   "note": "Coulisses de la création de Donjon pour les 25 ans de la série",
+   "acquis": true
   },
   {
    "id": "db3",
@@ -849,7 +925,8 @@
    "level": null,
    "levelKey": null,
    "announced": false,
-   "note": "Jeu de rôle, textes d’Arnaud Moragues et Pierre Chabosy, couleurs d’Enki Dupaquier et Pierre Chabosy"
+   "note": "Jeu de rôle, textes d’Arnaud Moragues et Pierre Chabosy, couleurs d’Enki Dupaquier et Pierre Chabosy",
+   "acquis": false
   }
  ]
 }

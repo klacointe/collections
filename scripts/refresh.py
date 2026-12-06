@@ -6,9 +6,12 @@ Usage:
     python3 scripts/refresh.py --input FILE    # parse a saved wikitext file instead
     python3 scripts/refresh.py --summary FILE  # also write a Markdown summary of the changes
 
+Each album keeps its "acquis" value (true when owned) across refreshes; new
+albums start at false.
+
 The script refuses to write (exit code 1) when the page no longer parses as
-expected: a row it cannot read, fewer albums than before, an album that
-disappears, or an owned album missing from the new list.
+expected: a row it cannot read, an album that disappears, or an owned album
+missing from the new list.
 """
 import argparse
 import json
@@ -19,7 +22,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ALBUMS = ROOT / "donjon" / "albums.json"
-OWNED = ROOT / "donjon" / "owned.json"
 SOURCE = "https://fr.wikipedia.org/wiki/Liste_des_albums_de_Donjon"
 RAW_URL = "https://fr.wikipedia.org/w/index.php?title=Liste_des_albums_de_Donjon&action=raw"
 
@@ -241,7 +243,9 @@ def main():
     old = load(ALBUMS, {"albums": []})
     old_by_id = {a["id"]: a for a in old["albums"]}
     new_by_id = {a["id"]: a for a in albums}
-    owned = set(load(OWNED, {"owned": []})["owned"])
+    owned = {i for i, a in old_by_id.items() if a.get("acquis")}
+    for a in albums:
+        a["acquis"] = bool(old_by_id.get(a["id"], {}).get("acquis", False))
 
     missing_owned = sorted(owned - new_by_id.keys())
     if missing_owned:
@@ -256,8 +260,8 @@ def main():
     changed = []
     for a in albums:
         b = old_by_id.get(a["id"])
-        if b and a != b:
-            fields = [k for k in a if a.get(k) != b.get(k)]
+        fields = [k for k in a if k != "acquis" and b and a.get(k) != b.get(k)]
+        if fields:
             changed.append((a, fields))
 
     published = sum(not a["announced"] for a in albums)

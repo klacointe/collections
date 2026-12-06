@@ -1,26 +1,26 @@
 # Collections
 
-Listes de collections, publiées avec GitHub Pages sur https://klacointe.github.io/collections/.
+Collection lists, published with GitHub Pages at https://klacointe.github.io/collections/.
 
 ## Donjon
 
-- `donjon/albums.json` : la liste des albums, générée depuis [Wikipédia](https://fr.wikipedia.org/wiki/Liste_des_albums_de_Donjon), avec pour chaque album le champ `acquis`.
-- `donjon/index.html` : la page, en lecture seule.
+- `donjon/albums.json`: the album list, generated from [French Wikipedia](https://fr.wikipedia.org/wiki/Liste_des_albums_de_Donjon), with an `acquis` field on each album.
+- `donjon/index.html`: the page, read-only.
 
-### Marquer un album comme acquis
+### Mark an album as owned
 
-Dans `donjon/albums.json`, passer le champ `"acquis"` de l'album à `true`, puis commiter sur `main`. On peut le faire directement sur github.com (icône crayon). La page est à jour une à deux minutes après le commit.
+In `donjon/albums.json`, set the album's `"acquis"` field to `true`, then commit to `main`. This can be done directly on github.com (pencil icon). The page is up to date one to two minutes after the commit.
 
-Ne modifier que `acquis` : les autres champs sont réécrits à chaque mise à jour depuis Wikipédia.
+Only edit `acquis`: the other fields are rewritten on every refresh from Wikipedia.
 
-### Rafraîchir la liste des albums
+### Refresh the album list
 
-Le workflow `Refresh Donjon album list` relit Wikipédia chaque lundi et ouvre une pull request en brouillon si la liste a changé. Les nouveaux albums arrivent avec `"acquis": false` ; les valeurs existantes ne sont jamais modifiées. Pour le lancer tout de suite : onglet Actions, « Refresh Donjon album list », « Run workflow ».
+The `Refresh Donjon album list` workflow reads Wikipedia every Monday and opens a draft pull request when the list has changed. New albums are added with `"acquis": false`; existing values are never changed. To run it now: Actions tab, "Refresh Donjon album list", "Run workflow".
 
-En local :
+Locally:
 
 ```sh
 python3 scripts/refresh.py
 ```
 
-Le script refuse d'écrire si la page Wikipédia ne se lit plus comme prévu, si un album disparaît ou si un album acquis n'est plus dans la liste.
+The script refuses to write when the Wikipedia page no longer parses as expected, when an album disappears, or when an owned album is no longer in the list.

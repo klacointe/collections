@@ -7,7 +7,8 @@ Usage:
     python3 scripts/refresh.py --summary FILE  # also write a Markdown summary of the changes
 
 Each album keeps its "acquis" value (true when owned) across refreshes; new
-albums start at false.
+albums start at false. A "to_check": true flag (not owned, but maybe already
+bought) is kept too.
 
 The script refuses to write (exit code 1) when the page no longer parses as
 expected: a row it cannot read, an album that disappears, or an owned album
@@ -246,6 +247,8 @@ def main():
     owned = {i for i, a in old_by_id.items() if a.get("acquis")}
     for a in albums:
         a["acquis"] = bool(old_by_id.get(a["id"], {}).get("acquis", False))
+        if old_by_id.get(a["id"], {}).get("to_check"):
+            a["to_check"] = True
 
     missing_owned = sorted(owned - new_by_id.keys())
     if missing_owned:
@@ -260,7 +263,7 @@ def main():
     changed = []
     for a in albums:
         b = old_by_id.get(a["id"])
-        fields = [k for k in a if k != "acquis" and b and a.get(k) != b.get(k)]
+        fields = [k for k in a if k not in ("acquis", "to_check") and b and a.get(k) != b.get(k)]
         if fields:
             changed.append((a, fields))
 

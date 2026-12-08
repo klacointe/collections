@@ -107,15 +107,15 @@ const byLevel=(a,b)=>(a.levelKey??Infinity)-(b.levelKey??Infinity)||si(a)-si(b)|
 const match=a=>{if(filter==='missing'&&has(a))return false;if(filter==='owned'&&!has(a))return false;if(q&&!norm([a.title,a.artist,a.num,SER[a.series].name,a.date].join(' ')).includes(q))return false;return true};
 const amazon=a=>{const ser=(a.series==='dam'||a.series==='dap')?'Donjon Antipodes':SER[a.series].name;
  return 'https://www.amazon.fr/s?k='+encodeURIComponent([ser,a.title].filter(Boolean).join(' ').replace(/\s+/g,' '))+'&i=stripbooks'};
-const row=(a,withSer)=>{const on=has(a);const tag=(!on&&a.announced)?'<em class="tag">à paraître</em>':'';
- const buy=on?'':` <a class="buy" href="${esc(amazon(a))}" target="_blank" rel="noopener noreferrer">${a.announced?'Précommander sur Amazon':'Acheter sur Amazon'}</a>`;
+const row=(a,withSer)=>{const on=has(a);const tag=on?'':a.announced?'<em class="tag">à paraître</em>':a.to_check?'<em class="tag">déjà acheté ?</em>':'';
+ const buy=(on||a.to_check)?'':` <a class="buy" href="${esc(amazon(a))}" target="_blank" rel="noopener noreferrer">${a.announced?'Précommander sur Amazon':'Acheter sur Amazon'}</a>`;
  const lvl=(sort==='level'||a.series==='dm')&&a.level?' · <span style="white-space:nowrap">niveau '+esc(a.level).replace(/(\d) (?=\d)/g,'$1&nbsp;')+'</span>':'';
  return `<li id="a-${esc(a.id)}"${withSer?' class="ws"':''} style="--c:${SER[a.series].c}"><label><input type="checkbox" data-id="${esc(a.id)}"${on?' checked':''} disabled aria-label="${esc(a.title)}"><span class="num">${withSer?esc(SER[a.series].pre)+' ':''}${esc(a.num)}</span><span class="ti">${esc(a.title)}${tag}${buy}</span><span class="ar">${esc(a.artist||'Dessinateur à venir')}${lvl}</span><span class="yr">${esc(sort==='date'?dateLabel(a):String(a.date).slice(0,4))}</span></label></li>`};
 const renderHead=()=>{const n=PUB.filter(has).length;
  $('cnt').textContent=n;$('of').textContent=`/ ${PUB.length} albums parus`+(PUB.length&&n===PUB.length?', collection complète':'');
  $('pbar').style.width=(PUB.length?n/PUB.length*100:0).toFixed(1)+'%';
  $('shelf').innerHTML=ORDER.map(s=>{const list=PUB.filter(a=>a.series===s);if(!list.length)return '';const k=list.filter(has).length;
-  return `<div class="row"><div class="rl"><b>${esc(SER[s].short)}</b>${k} / ${list.length}</div><div class="sps">${list.map(a=>`<button class="sp${has(a)?'':' off'}" style="--c:${SER[s].c}" data-go="${esc(a.id)}" title="${esc(SER[s].short+' '+a.num+' · '+a.title+(has(a)?'':' (manquant)'))}" aria-label="${esc(a.title)}"></button>`).join('')}</div></div>`}).join('');
+  return `<div class="row"><div class="rl"><b>${esc(SER[s].short)}</b>${k} / ${list.length}</div><div class="sps">${list.map(a=>`<button class="sp${has(a)?'':' off'}" style="--c:${SER[s].c}" data-go="${esc(a.id)}" title="${esc(SER[s].short+' '+a.num+' · '+a.title+(has(a)?'':a.to_check?' (déjà acheté ?)':' (manquant)'))}" aria-label="${esc(a.title)}"></button>`).join('')}</div></div>`}).join('');
  $('f-all').textContent=`Tous (${PUB.length})`;$('f-missing').textContent=`Manquants (${PUB.length-n})`;$('f-owned').textContent=`Possédés (${n})`;
  for(const f of ['all','missing','owned'])$('f-'+f).setAttribute('aria-pressed',String(filter===f));
  for(const k of ['series','date','level'])$('s-'+k).setAttribute('aria-pressed',String(sort===k));};

@@ -215,7 +215,8 @@
    "level": "11",
    "levelKey": 11.0,
    "announced": false,
-   "acquis": false
+   "acquis": false,
+   "to_check": true
   },
   {
    "id": "dz12",

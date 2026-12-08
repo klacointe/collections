@@ -11,7 +11,11 @@ Collection lists, published with GitHub Pages at https://klacointe.github.io/col
 
 In `donjon/albums.json`, set the album's `"acquis"` field to `true`, then commit to `main`. This can be done directly on github.com (pencil icon). The page is up to date one to two minutes after the commit.
 
-Only edit `acquis`: the other fields are rewritten on every refresh from Wikipedia.
+Only edit `acquis` and `to_check`: the other fields are rewritten on every refresh from Wikipedia.
+
+### Mark an album as maybe owned
+
+When you are not sure whether you already bought an album, keep `"acquis": false` and add `"to_check": true`. The page still counts it as missing, shows "déjà acheté ?" next to its title, and hides the Amazon link. Once checked, set `acquis` to `true` if you have it, and remove `to_check`.
 
 ### Refresh the album list
 

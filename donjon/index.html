@@ -31,6 +31,7 @@ h1{font:700 clamp(36px,5vw,52px)/1.05 Grenze,Georgia,serif;letter-spacing:-.01em
 .sp:nth-child(3n+2){height:88%}
 .sp:nth-child(5n+4){height:94%}
 .sp.off{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,#fff)}
+.sp.off.maybe{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--c) 60%,#fff) 0 2px,transparent 2px 5px)}
 .sp:hover{filter:brightness(1.2)}
 .sp:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
@@ -116,7 +117,7 @@ const renderHead=()=>{const n=PUB.filter(has).length;
  $('cnt').textContent=n;$('of').textContent=`/ ${PUB.length} albums parus`+(PUB.length&&n===PUB.length?', collection complète':'');
  $('pbar').style.width=(PUB.length?n/PUB.length*100:0).toFixed(1)+'%';
  $('shelf').innerHTML=ORDER.map(s=>{const list=PUB.filter(a=>a.series===s);if(!list.length)return '';const k=list.filter(has).length;
-  return `<div class="row"><div class="rl"><b>${esc(SER[s].short)}</b>${k} / ${list.length}</div><div class="sps">${list.map(a=>`<button class="sp${has(a)?'':' off'}" style="--c:${SER[s].c}" data-go="${esc(a.id)}" title="${esc(SER[s].short+' '+a.num+' · '+a.title+(has(a)?'':a.to_check?' (déjà acheté ?)':' (manquant)'))}" aria-label="${esc(a.title)}"></button>`).join('')}</div></div>`}).join('');
+  return `<div class="row"><div class="rl"><b>${esc(SER[s].short)}</b>${k} / ${list.length}</div><div class="sps">${list.map(a=>`<button class="sp${has(a)?'':a.to_check?' off maybe':' off'}" style="--c:${SER[s].c}" data-go="${esc(a.id)}" title="${esc(SER[s].short+' '+a.num+' · '+a.title+(has(a)?'':a.to_check?' (déjà acheté ?)':' (manquant)'))}" aria-label="${esc(a.title)}"></button>`).join('')}</div></div>`}).join('');
  $('f-all').textContent=`Tous (${PUB.length})`;$('f-missing').textContent=`Manquants (${PUB.length-n})`;$('f-owned').textContent=`Possédés (${n})`;
  for(const f of ['all','missing','owned'])$('f-'+f).setAttribute('aria-pressed',String(filter===f));
  for(const k of ['series','date','level'])$('s-'+k).setAttribute('aria-pressed',String(sort===k));};

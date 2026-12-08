@@ -52,6 +52,7 @@ li.flash label{animation:fl 1.6s}
 @media(prefers-reduced-motion:reduce){li.flash label{animation:none}.bar i{transition:none}}
 input[type=checkbox]{grid-area:c;appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0 9px;border:2px solid var(--c);border-radius:5px;background:var(--bg)}
 input[type=checkbox]:checked{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/19px no-repeat}
+input[type=checkbox].maybe{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--mut) 55%,transparent) 0 3px,transparent 3px 6px),var(--bg);border-color:var(--mut)}
 input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .num{grid-area:n;font-weight:600;color:color-mix(in srgb,var(--c) 78%,var(--ink));font-variant-numeric:tabular-nums;white-space:nowrap}
 .ti{grid-area:t;font-weight:500}
@@ -110,7 +111,7 @@ const amazon=a=>{const ser=(a.series==='dam'||a.series==='dap')?'Donjon Antipode
 const row=(a,withSer)=>{const on=has(a);const tag=on?'':a.announced?'<em class="tag">à paraître</em>':a.to_check?'<em class="tag">déjà acheté ?</em>':'';
  const buy=(on||a.to_check)?'':` <a class="buy" href="${esc(amazon(a))}" target="_blank" rel="noopener noreferrer">${a.announced?'Précommander sur Amazon':'Acheter sur Amazon'}</a>`;
  const lvl=(sort==='level'||a.series==='dm')&&a.level?' · <span style="white-space:nowrap">niveau '+esc(a.level).replace(/(\d) (?=\d)/g,'$1&nbsp;')+'</span>':'';
- return `<li id="a-${esc(a.id)}"${withSer?' class="ws"':''} style="--c:${SER[a.series].c}"><label><input type="checkbox" data-id="${esc(a.id)}"${on?' checked':''} disabled aria-label="${esc(a.title)}"><span class="num">${withSer?esc(SER[a.series].pre)+' ':''}${esc(a.num)}</span><span class="ti">${esc(a.title)}${tag}${buy}</span><span class="ar">${esc(a.artist||'Dessinateur à venir')}${lvl}</span><span class="yr">${esc(sort==='date'?dateLabel(a):String(a.date).slice(0,4))}</span></label></li>`};
+ return `<li id="a-${esc(a.id)}"${withSer?' class="ws"':''} style="--c:${SER[a.series].c}"><label><input type="checkbox" data-id="${esc(a.id)}"${on?' checked':''}${!on&&a.to_check?' class="maybe"':''} disabled aria-label="${esc(a.title+(!on&&a.to_check?' (déjà acheté ?)':''))}"><span class="num">${withSer?esc(SER[a.series].pre)+' ':''}${esc(a.num)}</span><span class="ti">${esc(a.title)}${tag}${buy}</span><span class="ar">${esc(a.artist||'Dessinateur à venir')}${lvl}</span><span class="yr">${esc(sort==='date'?dateLabel(a):String(a.date).slice(0,4))}</span></label></li>`};
 const renderHead=()=>{const n=PUB.filter(has).length;
  $('cnt').textContent=n;$('of').textContent=`/ ${PUB.length} albums parus`+(PUB.length&&n===PUB.length?', collection complète':'');
  $('pbar').style.width=(PUB.length?n/PUB.length*100:0).toFixed(1)+'%';
